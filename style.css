@@ -1,0 +1,1238 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: #0f0f23;
+    color: #00ff00;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================
+   LOADING ANIMATION
+   ============================================ */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0f0f23;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: #00ff00;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 255, 0, 0.3);
+    border-top: 4px solid #00ff00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 12px;
+    text-shadow: 0 0 10px #00ff00;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   GAME CONTAINER
+   ============================================ */
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: #0f0f23;
+}
+
+/* ============================================
+   TOP STATUS BAR
+   ============================================ */
+.top-display {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    z-index: 10;
+    border-bottom: 1px solid #00ff00;
+    box-shadow: 0 2px 10px rgba(0, 255, 0, 0.3);
+}
+
+.game-title {
+    font-size: 16px;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    letter-spacing: 2px;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    color: rgba(0, 255, 0, 0.7);
+    font-size: 10px;
+}
+
+.stat-value {
+    color: #00ff00;
+    font-size: 14px;
+    text-shadow: 0 0 5px #00ff00;
+    transition: transform 0.3s ease;
+}
+
+/* Score increase animation */
+.stat-value.score-update {
+    animation: scoreScale 0.5s ease;
+}
+
+@keyframes scoreScale {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Earnings flash animation */
+.earnings.earnings-update {
+    animation: earningsFlash 0.6s ease;
+}
+
+@keyframes earningsFlash {
+    0%, 100% { 
+        color: #00ff00;
+        text-shadow: 0 0 5px #00ff00;
+    }
+    50% { 
+        color: #00ffff;
+        text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    }
+}
+
+.earnings {
+    color: #00ff00;
+}
+
+/* ============================================
+   GAME AREA & CANVAS
+   ============================================ */
+.game-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #000000;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    background: #000000;
+    border: 1px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), inset 0 0 20px rgba(0, 255, 0, 0.1);
+}
+
+/* Game Over Fade-in */
+.game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================
+   SOUND CONTROLS
+   ============================================ */
+.sound-controls {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+}
+
+.sound-btn {
+    background: rgba(0, 255, 0, 0.2);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.sound-btn:hover {
+    background: rgba(0, 255, 0, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    transform: scale(1.05);
+}
+
+.sound-btn:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   SKIN SHOP BUTTON
+   ============================================ */
+.skin-shop-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    border: 2px solid #00ff00;
+    border-radius: 50px;
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: normal;
+    color: #0f0f23;
+    transition: all 0.3s ease;
+    z-index: 20;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    text-shadow: none;
+}
+
+.skin-shop-btn:hover {
+    background: linear-gradient(135deg, #00cc00 0%, #00ff00 100%);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+}
+
+.skin-shop-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.skin-shop-btn span:first-child {
+    font-size: 20px;
+}
+
+.btn-text {
+    display: inline;
+}
+
+/* ============================================
+   SHOP MODAL
+   ============================================ */
+.shop-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 35, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.shop-modal.active {
+    display: flex;
+}
+
+.shop-content {
+    background: #0f0f23;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+    position: relative;
+}
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #00ff00;
+}
+
+.shop-title {
+    font-size: 16px;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.shop-close {
+    background: transparent;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.shop-close:hover {
+    background: #00ff00;
+    color: #0f0f23;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.skin-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border: 2px solid rgba(0, 255, 0, 0.3);
+    border-radius: 10px;
+    background: rgba(0, 255, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.skin-item:hover {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+.skin-item.owned {
+    border-color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.skin-item.selected {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+}
+
+.skin-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #00ff00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.skin-name {
+    font-size: 10px;
+    color: #00ff00;
+    text-align: center;
+}
+
+.skin-price {
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-weight: normal;
+}
+
+.skin-price.free {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+}
+
+.skin-price.paid {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    border: 1px solid #ffd700;
+}
+
+.purchase-btn {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    border: 2px solid #00ff00;
+    color: #0f0f23;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    width: 100%;
+}
+
+.purchase-btn:hover {
+    background: linear-gradient(135deg, #00cc00 0%, #00ff00 100%);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+    transform: scale(1.05);
+}
+
+.purchase-btn:active {
+    transform: scale(0.95);
+}
+
+.purchase-btn.owned {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border-color: #00ff00;
+    cursor: default;
+}
+
+.purchase-btn.owned:hover {
+    transform: none;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+/* ============================================
+   BOTTOM CONTROLS
+   ============================================ */
+.bottom-controls {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    z-index: 10;
+    border-top: 1px solid #00ff00;
+    box-shadow: 0 -2px 10px rgba(0, 255, 0, 0.3);
+}
+
+.controls-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00ff00;
+    font-size: 10px;
+}
+
+.control-item kbd {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #00ff00;
+    font-size: 10px;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.share-btn {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    border: 2px solid #00ff00;
+    border-radius: 25px;
+    padding: 10px 20px;
+    color: #0f0f23;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.share-btn:hover {
+    background: linear-gradient(135deg, #00cc00 0%, #00ff00 100%);
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+}
+
+.share-btn:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   AD PLACEHOLDER
+   ============================================ */
+.ad-placeholder {
+    background: rgba(0, 255, 0, 0.05);
+    border: 2px dashed rgba(0, 255, 0, 0.5);
+    border-radius: 8px;
+    padding: 15px 30px;
+    min-width: 200px;
+    text-align: center;
+    color: rgba(0, 255, 0, 0.5);
+    font-size: 10px;
+    position: relative;
+}
+
+.ad-placeholder::before {
+    content: "Support Developer";
+    display: block;
+    color: rgba(0, 255, 0, 0.7);
+    font-size: 9px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ad-placeholder p {
+    font-size: 10px;
+    color: rgba(0, 255, 0, 0.4);
+}
+
+/* ============================================
+   MOBILE TOUCH CONTROLS
+   ============================================ */
+.mobile-controls {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    left: 0;
+    right: 0;
+    justify-content: space-around;
+    padding: 0 20px;
+    z-index: 30;
+    gap: 20px;
+}
+
+.mobile-btn {
+    flex: 1;
+    max-width: 150px;
+    padding: 25px;
+    background: rgba(0, 255, 0, 0.2);
+    border: 3px solid #00ff00;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: normal;
+    color: #00ff00;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 0 0 10px #00ff00;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-btn:active {
+    background: rgba(0, 255, 0, 0.4);
+    transform: scale(0.9);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.8);
+}
+
+.jump-btn {
+    background: rgba(0, 255, 0, 0.2);
+    border-color: #00ff00;
+}
+
+.restart-btn {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: #ff0000;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.restart-btn:active {
+    background: rgba(255, 0, 0, 0.4);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+}
+
+.slide-btn {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: #00ffff;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.slide-btn:active {
+    background: rgba(0, 255, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+}
+
+.tip-text {
+    font-size: 9px;
+    color: rgba(0, 255, 0, 0.75);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .game-container {
+        max-width: 100%;
+    }
+    
+    .game-title {
+        font-size: 12px;
+    }
+    
+    .stats {
+        gap: 15px;
+    }
+    
+    .stat-label {
+        font-size: 8px;
+    }
+    
+    .stat-value {
+        font-size: 12px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .skin-shop-btn {
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 10px;
+    }
+    
+    .btn-text {
+        display: none;
+    }
+    
+    .bottom-controls {
+        padding: 10px 15px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .controls-info {
+        justify-content: center;
+    }
+    
+    .ad-placeholder {
+        min-width: auto;
+        padding: 10px 20px;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .top-display {
+        padding: 10px 15px;
+    }
+    
+    .shop-content {
+        padding: 20px;
+    }
+    
+    .shop-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 15px;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 10px;
+    }
+    
+    .stat-value {
+        font-size: 10px;
+    }
+    
+    .stat-label {
+        font-size: 7px;
+    }
+    
+    .skin-shop-btn {
+        right: 5px;
+        padding: 8px 12px;
+        font-size: 8px;
+    }
+    
+    .control-item {
+        font-size: 8px;
+    }
+    
+    .control-item kbd {
+        font-size: 8px;
+        padding: 4px 8px;
+    }
+    
+    .share-btn {
+        font-size: 8px;
+        padding: 8px 15px;
+    }
+    
+    .ad-placeholder {
+        font-size: 8px;
+        padding: 8px 15px;
+    }
+    
+    .mobile-btn {
+        font-size: 12px;
+        padding: 20px;
+        min-height: 55px;
+    }
+    
+    .shop-content {
+        padding: 15px;
+    }
+    
+    .shop-title {
+        font-size: 12px;
+    }
+    
+    .shop-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 10px;
+    }
+    
+    .skin-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    
+    .skin-name {
+        font-size: 8px;
+    }
+    
+    .skin-price {
+        font-size: 8px;
+    }
+    
+    .purchase-btn {
+        font-size: 8px;
+        padding: 6px 12px;
+    }
+}
+
+/* Landscape Orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-container {
+        height: 100vh;
+    }
+    
+    .top-display {
+        padding: 8px 15px;
+    }
+    
+    .game-title {
+        font-size: 10px;
+    }
+    
+    .stat-value {
+        font-size: 10px;
+    }
+    
+    .bottom-controls {
+        padding: 8px 15px;
+    }
+    
+    .mobile-controls {
+        bottom: 80px;
+    }
+    
+    .mobile-btn {
+        padding: 15px;
+        min-height: 50px;
+        font-size: 10px;
+    }
+    
+    #gameCanvas {
+        max-height: calc(100vh - 200px);
+    }
+}
+
+/* Large Screens */
+@media (min-width: 1200px) {
+    .game-container {
+        max-width: 800px;
+    }
+}
+
+/* ============================================
+   AD CONTAINER STYLES
+   ============================================ */
+.ad-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.ad-container.active {
+    display: flex;
+}
+
+.ad-content {
+    background: #0f0f23;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.ad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #00ff00;
+}
+
+.ad-label {
+    font-size: 10px;
+    color: rgba(0, 255, 0, 0.7);
+    text-transform: uppercase;
+}
+
+.ad-skip {
+    background: rgba(0, 255, 0, 0.2);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', monospace;
+    transition: all 0.3s ease;
+}
+
+.ad-skip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ad-skip:not(:disabled):hover {
+    background: rgba(0, 255, 0, 0.3);
+}
+
+.ad-body {
+    text-align: center;
+}
+
+.ad-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.ad-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 255, 0, 0.3);
+    border-top: 3px solid #00ff00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.ad-display {
+    color: #00ff00;
+}
+
+.ad-message h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.ad-message p {
+    font-size: 12px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.ad-disclaimer {
+    font-size: 10px;
+    color: rgba(0, 255, 0, 0.6);
+    font-style: italic;
+}
+
+.ad-banner-text {
+    font-size: 10px;
+    color: rgba(0, 255, 0, 0.7);
+}
+
+.ad-close-banner {
+    background: transparent;
+    border: none;
+    color: rgba(0, 255, 0, 0.7);
+    font-size: 18px;
+    cursor: pointer;
+    float: right;
+    padding: 0 5px;
+}
+
+/* ============================================
+   SOCIAL PROOF STYLES
+   ============================================ */
+.social-proof-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 8px;
+    color: rgba(0, 255, 0, 0.7);
+}
+
+.social-item {
+    white-space: nowrap;
+}
+
+/* 本局不再提示按钮 */
+.suppress-btn {
+    background: rgba(0, 255, 0, 0.18);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.suppress-btn:hover {
+    background: rgba(0, 255, 0, 0.28);
+    box-shadow: 0 0 14px rgba(0, 255, 0, 0.45);
+}
+
+.suppress-btn.active {
+    background: rgba(0, 255, 0, 0.35);
+    color: #0f0f23;
+    box-shadow: 0 0 16px rgba(0, 255, 0, 0.6);
+}
+
+/* 支持开发者按钮 */
+.support-dev-btn {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.25), rgba(255, 20, 147, 0.25));
+    border: 1px solid #ff69b4;
+    color: #ff69b4;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.support-dev-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.35), rgba(255, 20, 147, 0.35));
+    box-shadow: 0 0 14px rgba(255, 105, 180, 0.5);
+    transform: scale(1.05);
+}
+
+/* Footer和隐私政策链接 */
+.game-footer {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 100;
+}
+
+.privacy-link {
+    color: rgba(0, 255, 0, 0.6);
+    font-size: 8px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.privacy-link:hover {
+    color: rgba(0, 255, 0, 0.9);
+    text-decoration: underline;
+}
+
+/* 里程碑提示条 */
+.milestone-banner {
+    min-width: 200px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, rgba(0,255,0,0.25), rgba(0,255,255,0.25));
+    border: 1px solid rgba(0, 255, 0, 0.6);
+    border-radius: 8px;
+    color: #00ff00;
+    font-size: 10px;
+    text-shadow: 0 0 8px #00ff00;
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.4);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.milestone-banner.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 通用模态层（里程碑提示使用） */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #0f0f23;
+    border: 2px solid #00ff00;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 0 0 24px rgba(0, 255, 0, 0.45);
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: #00ff00;
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.modal-content p {
+    color: #00ff00;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.ghost-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 2px solid #00ff00;
+    font-family: 'Press Start 2P', monospace;
+    transition: all 0.2s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    color: #0f0f23;
+    box-shadow: 0 0 16px rgba(0, 255, 0, 0.35);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 22px rgba(0, 255, 0, 0.55);
+}
+
+.ghost-btn {
+    background: rgba(0, 255, 0, 0.12);
+    color: #00ff00;
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.25);
+}
+
+.ghost-btn:hover {
+    background: rgba(0, 255, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   SHOP ENHANCEMENTS
+   ============================================ */
+.skin-bonus {
+    font-size: 8px;
+    color: #00ffff;
+    margin: 5px 0;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.trial-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0088cc 100%);
+    border: 1px solid #00ffff;
+    color: #0f0f23;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 8px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    font-family: 'Press Start 2P', monospace;
+    width: 100%;
+}
+
+.trial-btn:hover {
+    background: linear-gradient(135deg, #0088cc 0%, #00ffff 100%);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* ============================================
+   AGE RESTRICTION NOTICE
+   ============================================ */
+.age-notice {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 3000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.age-notice-content {
+    background: #0f0f23;
+    border: 2px solid #00ff00;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.age-notice-content h3 {
+    font-size: 16px;
+    color: #00ff00;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.age-notice-content p {
+    font-size: 12px;
+    color: #00ff00;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.age-disclaimer {
+    font-size: 10px;
+    color: rgba(0, 255, 0, 0.6);
+    font-style: italic;
+}
+
+.age-confirm-btn {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+    border: 2px solid #00ff00;
+    color: #0f0f23;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Press Start 2P', monospace;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+.age-confirm-btn:hover {
+    background: linear-gradient(135deg, #00cc00 0%, #00ff00 100%);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments for ads */
+@media (max-width: 768px) {
+    .ad-content {
+        padding: 20px;
+    }
+    
+    .social-proof-mini {
+        font-size: 7px;
+    }
+    
+    .age-notice-content {
+        padding: 20px;
+    }
+}

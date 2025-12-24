@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="A runner game made in 3 hours using AI tools. See how much virtual money you can earn!">
+    <meta name="keywords" content="AI, game, runner, meme, office escape">
+    
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="Meme Office Escape - AI 3-Hour Challenge">
+    <meta property="og:description" content="A runner game made in 3 hours using AI tools. See how much virtual money you can earn!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./og-image.jpg">
+    
+    <title>Meme Office Escape - AI 3-Hour Challenge</title>
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">加载中... / Loading...</p>
+    </div>
+
+    <!-- Game Container -->
+    <div id="gameContainer" class="game-container" style="display: none;">
+        <!-- Top Display -->
+        <div class="top-display">
+            <h1 class="game-title">Meme Office Escape</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">分数 Score:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">收益 Earnings:</span>
+                    <span id="earnings" class="stat-value earnings">$0.00</span>
+                </div>
+            </div>
+            <div class="social-proof-mini">
+                <div id="topEarner" class="social-item">今日最高: 加载中... / Top earner: loading...</div>
+                <div id="globalEarnings" class="social-item">全球总收益: 加载中... / Global earnings: loading...</div>
+            </div>
+            <button id="suppressPromptsBtn" class="suppress-btn" title="本局不再弹出商店/升级提示">本局不再提示 / No more prompts</button>
+            <button id="langToggleBtn" class="suppress-btn" title="切换双语/英文">语言: 双语 / Language: Bilingual</button>
+            <a id="supportDevBtn" href="#" target="_blank" class="support-dev-btn" title="支持开发者 / Support Developer">💝 支持开发者 / Support Dev</a>
+            <div id="milestoneBanner" class="milestone-banner">里程碑提示 / Milestone</div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            
+            <!-- Sound Controls -->
+            <div class="sound-controls">
+                <button id="toggleSFX" class="sound-btn" title="音效开关">🔊</button>
+                <button id="toggleBGM" class="sound-btn" title="背景音乐开关">🎵</button>
+            </div>
+            
+            <!-- Character Skin Shop Button -->
+            <button id="skinShopBtn" class="skin-shop-btn" aria-label="角色皮肤商店">
+                <span>🎨</span>
+                <span class="btn-text">商店</span>
+            </button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="bottom-controls">
+            <div class="controls-info">
+                <div class="control-item">
+                    <kbd>空格 / Space</kbd>
+                    <span>跳跃 / Jump</span>
+                </div>
+                <div class="control-item">
+                    <kbd>R</kbd>
+                    <span>重启 / Restart</span>
+                </div>
+                <div class="control-item">
+                    <kbd>S / ↓</kbd>
+                    <span>滑铲 / Slide</span>
+                </div>
+                <div class="control-item tip-text">
+                    <span>二段跳: 空中再按一次空格 / Double Jump: press Space again in air</span>
+                </div>
+            </div>
+            
+            <!-- Share Button -->
+            <button id="shareBtn" class="share-btn">分享成绩 / Share Score</button>
+            
+            <!-- Ad Placeholder -->
+            <div class="ad-placeholder">
+                <p>广告位 / Ad spot</p>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div class="mobile-controls">
+            <button id="jumpBtn" class="mobile-btn jump-btn">跳跃 Jump</button>
+            <button id="slideBtn" class="mobile-btn slide-btn">滑铲 Slide</button>
+            <button id="restartBtn" class="mobile-btn restart-btn">重启 Restart</button>
+        </div>
+    </div>
+
+    <!-- Milestone Prompt -->
+    <div id="milestonePrompt" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="milestoneTitle">里程碑达成！ / Milestone!</h3>
+            <p id="milestonePromptText">要去商店看看吗？Visit shop?</p>
+            <div class="modal-actions">
+                <button id="milestoneGoShop" class="primary-btn">去商店 / Go to Shop</button>
+                <button id="milestoneContinue" class="ghost-btn">继续 / Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shopModal" class="shop-modal">
+        <div class="shop-content">
+            <div class="shop-header">
+                <h2 class="shop-title">角色皮肤商店 / Skin Shop</h2>
+                <button class="shop-close" id="shopCloseBtn">×</button>
+            </div>
+            <div class="shop-grid" id="shopGrid">
+                <!-- Skin items will be dynamically generated -->
+                <div class="skin-item" data-skin="default" data-price="0">
+                    <div class="skin-icon" style="background: #ff6b6b;">😀</div>
+                    <div class="skin-name">默认 / Default</div>
+                    <div class="skin-price free">免费 / Free</div>
+                    <button class="purchase-btn owned">已拥有 / Owned</button>
+                </div>
+                <div class="skin-item" data-skin="blue" data-price="5.00">
+                    <div class="skin-icon" style="background: #4ecdc4;">😎</div>
+                    <div class="skin-name">蓝色 / Blue</div>
+                    <div class="skin-price paid">$5.00</div>
+                    <button class="purchase-btn">购买 / Buy</button>
+                </div>
+                <div class="skin-item" data-skin="purple" data-price="10.00">
+                    <div class="skin-icon" style="background: #6c5ce7;">🤖</div>
+                    <div class="skin-name">紫色 / Purple</div>
+                    <div class="skin-price paid">$10.00</div>
+                    <button class="purchase-btn">购买 / Buy</button>
+                </div>
+                <div class="skin-item" data-skin="gold" data-price="20.00">
+                    <div class="skin-icon" style="background: #f9ca24;">👑</div>
+                    <div class="skin-name">金色 / Gold</div>
+                    <div class="skin-price paid">$20.00</div>
+                    <button class="purchase-btn">购买 / Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ad Container (will be created by AdManager) -->
+    
+    <!-- Age Restriction Notice -->
+    <div id="ageNotice" class="age-notice" style="display: none;">
+        <div class="age-notice-content">
+            <h3>年龄限制 / Age Notice</h3>
+            <p>本游戏包含虚拟货币交易，适合13岁以上玩家。 / This game includes virtual currency; suitable for 13+.</p>
+            <p class="age-disclaimer">所有价格均为虚拟货币，仅用于演示目的。 / All prices are virtual currency for demo only.</p>
+            <button id="ageConfirmBtn" class="age-confirm-btn">我已了解 / I understand</button>
+        </div>
+    </div>
+
+    <!-- Footer with Privacy Policy Link -->
+    <footer class="game-footer" style="display: none;">
+        <a href="./privacy.html" target="_blank" class="privacy-link">隐私政策 / Privacy Policy</a>
+    </footer>
+
+    <script src="./monetization.js"></script>
+    <script src="./game.js"></script>
+</body>
+</html>
+
